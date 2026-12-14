@@ -61,6 +61,8 @@ namespace ImmichFrame.WebApi.Tests.Controllers
                 Webcalendars = new List<string> { "https://calendar.example.com/secret.ics" },
                 TodoistApiToken = "secret-todoist-token",
                 TodoistProjectId = "secret-todoist-project",
+                KitchenOwlUrl = "https://secret-kitchenowl.example.com",
+                KitchenOwlApiToken = "secret-kitchenowl-token",
                 RefreshAlbumPeopleInterval = 8,
             };
             _generalSettings = generalSettings;
@@ -144,6 +146,8 @@ namespace ImmichFrame.WebApi.Tests.Controllers
                 Assert.That(json, Does.Not.Contain("webcalendars"));
                 Assert.That(json, Does.Not.Contain("secret-todoist"));
                 Assert.That(json, Does.Not.Contain("todoist").IgnoreCase);
+                Assert.That(json, Does.Not.Contain("secret-kitchenowl"));
+                Assert.That(json, Does.Not.Contain("kitchenowl").IgnoreCase);
             });
         }
     }

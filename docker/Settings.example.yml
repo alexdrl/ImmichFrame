@@ -8,6 +8,14 @@ General:
   PhotoDateFormat: MM/dd/yyyy
   ImageLocationFormat: 'City,State,Country'
   WeatherApiKey: ''
+  KitchenOwlUrl: ''
+  KitchenOwlApiToken: ''
+  KitchenOwlHouseholdId: ''
+  KitchenOwlMaxMeals: 2
+  KitchenOwlShowBreakfast: false
+  KitchenOwlHideWhenEmpty: false
+  KitchenOwlRefreshMinutes: 15
+  KitchenOwlOpacity: 90
   UnitSystem: imperial
   WeatherLatLong: '40.730610,-73.935242'
   TodoistApiToken: ''

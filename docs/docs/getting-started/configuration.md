@@ -117,6 +117,22 @@ General:
   TodoistRefreshMinutes: 5 # int
   # Background opacity of the task cards in percent: 0 shows only the text, 100 a solid card.
   TodoistOpacity: 90 # int
+  # KitchenOwl server URL. Leave empty to disable the meals overlay.
+  KitchenOwlUrl: "" # string
+  # A KitchenOwl long-lived token (Settings → Profile → Sessions).
+  KitchenOwlApiToken: "" # string
+  # The household id from the household URL. Empty uses the first household of the token user.
+  KitchenOwlHouseholdId: "" # string
+  # How many upcoming meals the overlay shows.
+  KitchenOwlMaxMeals: 2 # int
+  # Include breakfast among the meals.
+  KitchenOwlShowBreakfast: false # boolean
+  # Hide the overlay when no meal is planned.
+  KitchenOwlHideWhenEmpty: false # boolean
+  # How often the server reads the planner from KitchenOwl, in minutes.
+  KitchenOwlRefreshMinutes: 15 # int
+  # Background opacity of the meals card in percent: 0 shows only the text, 100 a solid card.
+  KitchenOwlOpacity: 90 # int
   # 2 digit ISO code, sets the language of the weather description.
   Language: "en" # string
   # Webhook URL to be notified e.g. http://example.com/notify
@@ -257,6 +273,15 @@ The Todoist overlay shows the tasks of one Todoist project that are due today, a
 - The project id is the last part of the project URL. For `https://app.todoist.com/app/project/home-6Jf8VQXxpwv56VQ7`, the id is `6Jf8VQXxpwv56VQ7`.
 - The server reads the tasks with the Todoist API v1 and keeps them for `TodoistRefreshMinutes`. The API token stays on the server: the frame gets only the task list.
 - The overlay is read-only. It shows the priority color, the due time, the labels and, for an overdue task, how many days ago it was due, in the frame `Language`.
+### KitchenOwl meals
+
+The KitchenOwl overlay shows the next meals of the [KitchenOwl](https://kitchenowl.org) meal planner in a card at the top right, for example today's lunch and dinner, or tomorrow's lunch once today's are over. It is enabled by entering the server URL and a token.
+
+- Create a long-lived token in KitchenOwl: _Settings → Profile → Sessions_.
+- Lunch is "next" until 16:00 and dinner until 23:00, in the server time zone (`TZ`). Breakfast is hidden unless `KitchenOwlShowBreakfast` is set.
+- The server reads the planner with the KitchenOwl API and keeps it for `KitchenOwlRefreshMinutes`. The token stays on the server: the frame gets only the meal list.
+- Text meals ("Dinner at X") are shown when the KitchenOwl server supports them. Otherwise only recipes show.
+- The overlay is read-only, and sits below the calendar appointments when there are any.
 
 ### Misc
 

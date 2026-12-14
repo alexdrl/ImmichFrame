@@ -67,6 +67,14 @@ export type GeneralSettings = {
     todoistHideWhenEmpty?: boolean;
     todoistRefreshMinutes?: number;
     todoistOpacity?: number;
+    kitchenOwlUrl?: string | null;
+    kitchenOwlApiToken?: string | null;
+    kitchenOwlHouseholdId?: string | null;
+    kitchenOwlMaxMeals?: number;
+    kitchenOwlShowBreakfast?: boolean;
+    kitchenOwlHideWhenEmpty?: boolean;
+    kitchenOwlRefreshMinutes?: number;
+    kitchenOwlOpacity?: number;
     refreshAlbumPeopleInterval?: number;
     weatherApiKey?: string | null;
     unitSystem?: string | null;
@@ -348,6 +356,18 @@ export type TodoistTasks = {
     hideWhenEmpty?: boolean;
     opacity?: number;
 };
+export type KitchenOwlMeal = {
+    date?: string | null;
+    daysAhead?: number;
+    meal?: string | null;
+    names?: string[] | null;
+};
+export type KitchenOwlMeals = {
+    enabled?: boolean;
+    meals?: KitchenOwlMeal[] | null;
+    hideWhenEmpty?: boolean;
+    opacity?: number;
+};
 export type IWeather = {
     location?: string | null;
     temperature?: number;
@@ -551,6 +571,18 @@ export function getTodoistTasks({ clientIdentifier }: {
         status: 200;
         data: TodoistTasks;
     }>(`/api/Todoist${QS.query(QS.explode({
+        clientIdentifier
+    }))}`, {
+        ...opts
+    });
+}
+export function getKitchenOwlMeals({ clientIdentifier }: {
+    clientIdentifier?: string;
+} = {}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.fetchJson<{
+        status: 200;
+        data: KitchenOwlMeals;
+    }>(`/api/KitchenOwl${QS.query(QS.explode({
         clientIdentifier
     }))}`, {
         ...opts

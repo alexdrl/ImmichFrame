@@ -56,6 +56,14 @@ public class LiveGeneralSettings(ISettingsProvider _provider) : IGeneralSettings
     public bool TodoistHideWhenEmpty => Current.TodoistHideWhenEmpty;
     public int TodoistRefreshMinutes => Current.TodoistRefreshMinutes;
     public int TodoistOpacity => Current.TodoistOpacity;
+    public string? KitchenOwlUrl => Current.KitchenOwlUrl;
+    public string? KitchenOwlApiToken => Current.KitchenOwlApiToken;
+    public string? KitchenOwlHouseholdId => Current.KitchenOwlHouseholdId;
+    public int KitchenOwlMaxMeals => Current.KitchenOwlMaxMeals;
+    public bool KitchenOwlShowBreakfast => Current.KitchenOwlShowBreakfast;
+    public bool KitchenOwlHideWhenEmpty => Current.KitchenOwlHideWhenEmpty;
+    public int KitchenOwlRefreshMinutes => Current.KitchenOwlRefreshMinutes;
+    public int KitchenOwlOpacity => Current.KitchenOwlOpacity;
     public int RefreshAlbumPeopleInterval => Current.RefreshAlbumPeopleInterval;
     public string? WeatherApiKey => Current.WeatherApiKey;
     public string? WeatherLatLong => Current.WeatherLatLong;

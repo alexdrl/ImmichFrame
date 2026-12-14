@@ -13,6 +13,7 @@
 	import Clock from '../elements/clock.svelte';
 	import Appointments from '../elements/appointments.svelte';
 	import TodoistTasks from '../elements/todoist-tasks.svelte';
+	import KitchenOwlMeals from '../elements/kitchenowl-meals.svelte';
 	import LoadingElement from '../elements/LoadingElement.svelte';
 	import { page } from '$app/state';
 	import { ProgressBarLocation, ProgressBarStatus } from '../elements/progress-bar.types';
@@ -552,6 +553,7 @@
 		<Appointments />
 
 		<TodoistTasks />
+		<KitchenOwlMeals />
 
 		<OverlayControls
 			next={async () => {

@@ -105,8 +105,12 @@ builder.Services.AddSingleton<IWeatherService, OpenWeatherMapService>();
 builder.Services.AddSingleton<ICalendarService, IcalCalendarService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<ITodoistService, TodoistTaskService>();
+builder.Services.AddSingleton<IKitchenOwlService, KitchenOwlMealsService>();
 // Carries the Todoist API token: must not follow redirects to another host.
 builder.Services.AddHttpClient(TodoistTaskService.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(15))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+// Carries the KitchenOwl API token: must not follow redirects to another host.
+builder.Services.AddHttpClient(KitchenOwlMealsService.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(15))
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddSingleton<IAssetAccountTracker, BloomFilterAssetAccountTracker>();
 builder.Services.AddSingleton<Func<IList<IAccountImmichFrameLogic>, IAccountSelectionStrategy>>(srv =>

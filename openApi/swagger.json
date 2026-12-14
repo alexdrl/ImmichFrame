@@ -923,6 +923,46 @@
           }
         }
       }
+    },
+    "/api/KitchenOwl": {
+      "get": {
+        "tags": [
+          "KitchenOwl"
+        ],
+        "operationId": "GetKitchenOwlMeals",
+        "parameters": [
+          {
+            "name": "clientIdentifier",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitchenOwlMeals"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitchenOwlMeals"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitchenOwlMeals"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1801,6 +1841,36 @@
           "adminPassword": {
             "type": "string",
             "nullable": true
+          },
+          "kitchenOwlUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "kitchenOwlApiToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "kitchenOwlHouseholdId": {
+            "type": "string",
+            "nullable": true
+          },
+          "kitchenOwlMaxMeals": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kitchenOwlShowBreakfast": {
+            "type": "boolean"
+          },
+          "kitchenOwlHideWhenEmpty": {
+            "type": "boolean"
+          },
+          "kitchenOwlRefreshMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kitchenOwlOpacity": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -2378,6 +2448,54 @@
               "nullable": true
             },
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "KitchenOwlMeal": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "nullable": true
+          },
+          "daysAhead": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "meal": {
+            "type": "string",
+            "nullable": true
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "KitchenOwlMeals": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "meals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KitchenOwlMeal"
+            },
+            "nullable": true
+          },
+          "hideWhenEmpty": {
+            "type": "boolean"
+          },
+          "opacity": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
