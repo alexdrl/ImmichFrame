@@ -123,6 +123,51 @@ export const generalSections: SectionDef[] = [
 		]
 	},
 	{
+		title: 'KitchenOwl meals',
+		fields: [
+			{
+				key: 'kitchenOwlUrl',
+				label: 'KitchenOwl URL',
+				type: 'text',
+				help: 'The KitchenOwl server, e.g. https://kitchenowl.example.com or an in-cluster address. Leave empty to disable the meals overlay.'
+			},
+			{
+				key: 'kitchenOwlApiToken',
+				label: 'KitchenOwl long-lived token',
+				type: 'password',
+				help: 'KitchenOwl → Settings → Profile → Sessions → create a long-lived token. Read-only use, but the token has the access of its user.'
+			},
+			{
+				key: 'kitchenOwlHouseholdId',
+				label: 'Household id',
+				type: 'text',
+				help: 'The number in the household URL, /household/<id>. Empty uses the first household of the token user.'
+			},
+			{ key: 'kitchenOwlMaxMeals', label: 'Meals shown', type: 'number', min: 1, max: 10 },
+			{ key: 'kitchenOwlShowBreakfast', label: 'Show breakfast', type: 'checkbox' },
+			{
+				key: 'kitchenOwlHideWhenEmpty',
+				label: 'Hide the overlay when no meal is planned',
+				type: 'checkbox'
+			},
+			{
+				key: 'kitchenOwlRefreshMinutes',
+				label: 'Refresh from KitchenOwl (minutes)',
+				type: 'number',
+				min: 1,
+				max: 1440
+			},
+			{
+				key: 'kitchenOwlOpacity',
+				label: 'Card opacity (%)',
+				type: 'number',
+				min: 0,
+				max: 100,
+				help: '0 shows only the text over the photo, 100 a solid card.'
+			}
+		]
+	},
+	{
 		title: 'Server',
 		fields: [
 			{ key: 'downloadImages', label: 'Download images (cache on disk)', type: 'checkbox' },

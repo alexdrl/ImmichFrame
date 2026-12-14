@@ -65,6 +65,14 @@ public class GeneralSettings : IGeneralSettings
     public string Layout { get; set; } = "splitview";
     public int RenewImagesDuration { get; set; } = 30;
     public List<string> Webcalendars { get; set; } = new();
+    public string? KitchenOwlUrl { get; set; }
+    public string? KitchenOwlApiToken { get; set; }
+    public string? KitchenOwlHouseholdId { get; set; }
+    public int KitchenOwlMaxMeals { get; set; } = 2;
+    public bool KitchenOwlShowBreakfast { get; set; } = false;
+    public bool KitchenOwlHideWhenEmpty { get; set; } = false;
+    public int KitchenOwlRefreshMinutes { get; set; } = 15;
+    public int KitchenOwlOpacity { get; set; } = 90;
     public int RefreshAlbumPeopleInterval { get; set; } = 12;
     public string? WeatherApiKey { get; set; } = string.Empty;
     public string? UnitSystem { get; set; } = "imperial";

@@ -59,6 +59,14 @@ export type GeneralSettings = {
     layout?: string | null;
     renewImagesDuration?: number;
     webcalendars?: string[] | null;
+    kitchenOwlUrl?: string | null;
+    kitchenOwlApiToken?: string | null;
+    kitchenOwlHouseholdId?: string | null;
+    kitchenOwlMaxMeals?: number;
+    kitchenOwlShowBreakfast?: boolean;
+    kitchenOwlHideWhenEmpty?: boolean;
+    kitchenOwlRefreshMinutes?: number;
+    kitchenOwlOpacity?: number;
     refreshAlbumPeopleInterval?: number;
     weatherApiKey?: string | null;
     unitSystem?: string | null;
@@ -321,6 +329,18 @@ export type ClientSettingsDto = {
     layout?: string | null;
     language?: string | null;
 };
+export type KitchenOwlMeal = {
+    date?: string | null;
+    daysAhead?: number;
+    meal?: string | null;
+    names?: string[] | null;
+};
+export type KitchenOwlMeals = {
+    enabled?: boolean;
+    meals?: KitchenOwlMeal[] | null;
+    hideWhenEmpty?: boolean;
+    opacity?: number;
+};
 export type IWeather = {
     location?: string | null;
     temperature?: number;
@@ -514,6 +534,18 @@ export function getVersion(opts?: Oazapfts.RequestOpts) {
         status: 200;
         data: string;
     }>("/api/Config/Version", {
+        ...opts
+    });
+}
+export function getKitchenOwlMeals({ clientIdentifier }: {
+    clientIdentifier?: string;
+} = {}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.fetchJson<{
+        status: 200;
+        data: KitchenOwlMeals;
+    }>(`/api/KitchenOwl${QS.query(QS.explode({
+        clientIdentifier
+    }))}`, {
         ...opts
     });
 }

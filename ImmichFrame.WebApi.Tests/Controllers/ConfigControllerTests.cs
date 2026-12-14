@@ -59,6 +59,8 @@ namespace ImmichFrame.WebApi.Tests.Controllers
                 AuthenticationSecret = "secret-auth-token",
                 AdminPassword = "secret-admin-password",
                 Webcalendars = new List<string> { "https://calendar.example.com/secret.ics" },
+                KitchenOwlUrl = "https://secret-kitchenowl.example.com",
+                KitchenOwlApiToken = "secret-kitchenowl-token",
                 RefreshAlbumPeopleInterval = 8,
             };
             _generalSettings = generalSettings;
@@ -140,6 +142,8 @@ namespace ImmichFrame.WebApi.Tests.Controllers
                 Assert.That(json, Does.Not.Contain("apiKey"));
                 Assert.That(json, Does.Not.Contain("webhook"));
                 Assert.That(json, Does.Not.Contain("webcalendars"));
+                Assert.That(json, Does.Not.Contain("secret-kitchenowl"));
+                Assert.That(json, Does.Not.Contain("kitchenowl").IgnoreCase);
             });
         }
     }
