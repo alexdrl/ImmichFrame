@@ -10,6 +10,13 @@ General:
   WeatherApiKey: ''
   UnitSystem: imperial
   WeatherLatLong: '40.730610,-73.935242'
+  TodoistApiToken: ''
+  TodoistProjectId: ''
+  TodoistShowOverdue: true
+  TodoistMaxTasks: 8
+  TodoistHideWhenEmpty: false
+  TodoistRefreshMinutes: 5
+  TodoistOpacity: 90
   Webhook: null
   Language: en
   Interval: 45
