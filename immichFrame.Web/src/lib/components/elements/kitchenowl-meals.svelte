@@ -14,7 +14,7 @@
 	const blue = '#1e3fd0';
 
 	let kitchenowl: api.KitchenOwlMeals | undefined = $state();
-	// Another overlay can sit at the top left (the Todoist tasks): this card goes below it.
+	// The calendar appointments sit at the top right too: this card goes below them.
 	let topOffset = $state(0);
 
 	let meals = $derived(kitchenowl?.meals ?? []);
@@ -85,8 +85,8 @@
 		return '';
 	}
 
-	function placeBelowOtherOverlay() {
-		const other = document.getElementById('todoist-tasks');
+	function placeBelowAppointments() {
+		const other = document.getElementById('appointments');
 		topOffset = other ? other.getBoundingClientRect().bottom : 0;
 	}
 
@@ -104,14 +104,14 @@
 		if (response.status == 200) {
 			kitchenowl = response.data;
 		}
-		placeBelowOtherOverlay();
+		placeBelowAppointments();
 	}
 </script>
 
 {#if visible}
 	<div
 		id="kitchenowl-meals"
-		class="fixed left-0 w-auto z-10 text-white m-5 max-w-[25%] hidden lg:block md:min-w-[15%]"
+		class="fixed right-0 w-auto z-10 text-white m-5 max-w-[25%] hidden lg:block md:min-w-[15%]"
 		style={`top: ${topOffset}px;`}
 	>
 		{#each days as day (day.date)}

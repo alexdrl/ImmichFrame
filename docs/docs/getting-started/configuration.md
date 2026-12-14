@@ -247,13 +247,13 @@ With Auth: `https://username:password@calendar.immichframe.dev/dav/calendars/bas
 
 ### KitchenOwl meals
 
-The KitchenOwl overlay shows the next meals of the [KitchenOwl](https://kitchenowl.org) meal planner in a card at the top left, for example today's lunch and dinner, or tomorrow's lunch once today's are over. It is enabled by entering the server URL and a token.
+The KitchenOwl overlay shows the next meals of the [KitchenOwl](https://kitchenowl.org) meal planner in a card at the top right, for example today's lunch and dinner, or tomorrow's lunch once today's are over. It is enabled by entering the server URL and a token.
 
 - Create a long-lived token in KitchenOwl: _Settings → Profile → Sessions_.
 - Lunch is "next" until 16:00 and dinner until 23:00, in the server time zone (`TZ`). Breakfast is hidden unless `KitchenOwlShowBreakfast` is set.
 - The server reads the planner with the KitchenOwl API and keeps it for `KitchenOwlRefreshMinutes`. The token stays on the server: the frame gets only the meal list.
 - Text meals ("Dinner at X") are shown when the KitchenOwl server supports them. Otherwise only recipes show.
-- The overlay is read-only, and sits below the Todoist overlay when both are on.
+- The overlay is read-only, and sits below the calendar appointments when there are any.
 
 ### Misc
 
