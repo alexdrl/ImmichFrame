@@ -10,8 +10,8 @@
 	// KitchenOwl call. A short poll also moves the card on when a meal time passes.
 	const pollInterval = 2 * 60 * 1000;
 
-	// The blue of the KitchenOwl Android widget.
-	const blue = '#1e3fd0';
+	// The same gray as the Todoist and appointments cards (bg-gray-600).
+	const cardColor = 'var(--color-gray-600, #4b5563)';
 
 	let kitchenowl: api.KitchenOwlMeals | undefined = $state();
 	// The calendar appointments sit at the top right too: this card goes below them.
@@ -36,7 +36,7 @@
 
 	let cardStyle = $derived.by(() => {
 		const opacity = Math.min(Math.max(kitchenowl?.opacity ?? 90, 0), 100);
-		const background = `background-color: color-mix(in oklab, ${blue} ${opacity}%, transparent);`;
+		const background = `background-color: color-mix(in oklab, ${cardColor} ${opacity}%, transparent);`;
 		return opacity < 50 ? `${background} text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);` : background;
 	});
 
